@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-locale="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Qaf Studio — Crafted PWA Experiences</title>
+<meta name="description" content="Qaf Studio is an independent app studio focused on crafting Progressive Web Apps (PWA) that are fast, reliable, and installable on any device." />
+<meta name="keywords" content="Qaf Studio, PWA, Progressive Web App, Mathku, Resolusi, app studio, Indonesia" />
+<link rel="icon" type="image/png" href="images/favicon.png" />
+<link rel="apple-touch-icon" href="images/favicon.png" />
+<meta property="og:title" content="Qaf Studio — Crafted PWA Experiences" />
+<meta property="og:description" content="Independent app studio focused on crafting Progressive Web Apps that are fast, reliable, and installable." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="images/favicon.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Qaf Studio — Crafted PWA Experiences" />
+<meta name="twitter:description" content="Independent app studio focused on crafting Progressive Web Apps that are fast, reliable, and installable." />
+
+<style>
+/* ============== RESET & BASE ============== */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  background: var(--bg);
+  color: var(--fg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+/* ============== THEME TOKENS ============== */
+:root,
+[data-theme="light"] {
+  --bg: oklch(0.99 0.006 165);
+  --fg: oklch(0.18 0.02 175);
+  --card: oklch(1 0 0);
+  --card-fg: oklch(0.18 0.02 175);
+  --muted: oklch(0.96 0.025 165);
+  --muted-fg: oklch(0.50 0.04 170);
+  --border: oklch(0.90 0.04 160);
+  --primary: oklch(0.75 0.13 165);   /* #51C6A1 teal-green */
+  --primary-fg: oklch(0.99 0.006 165);
+  --accent: oklch(0.93 0.06 160);
+  --accent-fg: oklch(0.30 0.09 165);
+  --secondary: oklch(0.95 0.04 160);
+  --shadow: 0 10px 40px -10px rgba(81, 198, 161, 0.22);
+  --hero-blob-1: rgba(81, 198, 161, 0.24);
+  --hero-blob-2: rgba(81, 198, 161, 0.18);
+  --grid-line: rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg: oklch(0.16 0.025 175);
+  --fg: oklch(0.97 0.012 165);
+  --card: oklch(0.20 0.03 175);
+  --card-fg: oklch(0.97 0.012 165);
+  --muted: oklch(0.24 0.04 170);
+  --muted-fg: oklch(0.72 0.04 165);
+  --border: rgba(255, 255, 255, 0.10);
+  --primary: oklch(0.82 0.13 162);   /* #6ED4B3 brighter teal-green */
+  --primary-fg: oklch(0.18 0.04 175);
+  --accent: oklch(0.30 0.08 165);
+  --accent-fg: oklch(0.95 0.04 165);
+  --secondary: oklch(0.26 0.05 170);
+  --shadow: 0 10px 40px -10px rgba(110, 212, 179, 0.22);
+  --hero-blob-1: rgba(110, 212, 179, 0.18);
+  --hero-blob-2: rgba(110, 212, 179, 0.14);
+  --grid-line: rgba(255, 255, 255, 0.05);
+}
+
+/* ============== LAYOUT ============== */
+.container { width: 100%; max-width: 1152px; margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 640px) { .container { padding: 0 1.5rem; } }
+
+main { flex: 1; }
+
+/* ============== HEADER ============== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+.site-header.scrolled {
+  background: color-mix(in oklch, var(--bg) 70%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  transition: transform 0.2s ease;
+}
+.brand:hover { transform: scale(1.02); }
+.brand img { width: 36px; height: 36px; }
+.brand .brand-accent { color: var(--primary); }
+.nav-desktop { display: none; gap: 0.25rem; }
+@media (min-width: 768px) { .nav-desktop { display: flex; } }
+.nav-link {
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-link:hover { background: var(--muted); color: var(--primary); }
+.header-controls { display: flex; align-items: center; gap: 0.5rem; }
+
+/* ============== BUTTONS ============== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--primary); color: var(--primary-fg); }
+.btn-primary:hover { filter: brightness(1.08); box-shadow: var(--shadow); }
+.btn-outline {
+  background: transparent;
+  color: var(--fg);
+  border-color: color-mix(in oklch, var(--primary) 40%, transparent);
+}
+.btn-outline:hover {
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  color: var(--primary);
+}
+.btn-lg { padding: 0.75rem 1.5rem; height: 48px; font-size: 0.875rem; }
+.btn-ghost {
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--fg);
+  transition: background-color 0.2s ease;
+}
+.btn-ghost:hover { background: var(--muted); }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--bg) 40%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  transition: background-color 0.2s ease;
+}
+.icon-btn:hover { background: var(--muted); }
+.icon-btn svg { width: 18px; height: 18px; }
+
+/* ============== LOCALE DROPDOWN ============== */
+.locale-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  height: 40px;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--bg) 40%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.locale-toggle:hover { background: var(--muted); }
+.locale-toggle svg { width: 17px; height: 17px; color: var(--primary); }
+.dropdown { position: relative; }
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 9rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 0.375rem;
+  box-shadow: 0 10px 38px -10px rgba(0,0,0,0.25);
+  z-index: 50;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.dropdown.open .dropdown-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+.dropdown-item:hover { background: var(--muted); }
+.dropdown-item.active { background: var(--accent); }
+
+/* ============== HERO ============== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0 4rem;
+}
+@media (min-width: 640px) { .hero { padding: 7rem 0 5rem; } }
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 60% at 20% 10%, var(--hero-blob-1) 0%, transparent 60%),
+    radial-gradient(50% 50% at 90% 20%, var(--hero-blob-2) 0%, transparent 65%);
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+.hero-inner {
+  position: relative;
+  max-width: 56rem;
+  margin: 0 auto;
+  text-align: center;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklch, var(--primary) 30%, transparent);
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  backdrop-filter: blur(8px);
+}
+.pulse-dot {
+  position: relative;
+  display: inline-flex;
+  width: 6px;
+  height: 6px;
+}
+.pulse-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--primary);
+  opacity: 0.7;
+  animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--primary);
+}
+@keyframes ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+.hero h1 {
+  margin-top: 1.5rem;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+.hero h1 .highlight {
+  color: var(--primary);
+  position: relative;
+  white-space: nowrap;
+}
+.hero h1 .highlight svg {
+  position: absolute;
+  bottom: -0.375rem;
+  left: 0;
+  width: 100%;
+  color: color-mix(in oklch, var(--primary) 40%, transparent);
+}
+.hero p.subtitle {
+  margin: 1.5rem auto 0;
+  max-width: 42rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--muted-fg);
+}
+.hero-cta {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 640px) { .hero-cta { flex-direction: row; } }
+.stats {
+  margin-top: 4rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 640px) { .stats { grid-template-columns: repeat(4, 1fr); } }
+.stat {
+  border: 1px solid var(--border);
+  background: color-mix(in oklch, var(--card) 60%, transparent);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  padding: 1rem;
+  text-align: center;
+}
+.stat svg { width: 20px; height: 20px; margin: 0 auto; color: var(--primary); }
+.stat-value { margin-top: 0.5rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
+.stat-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-fg); font-weight: 500; margin-top: 0.125rem; }
+
+/* ============== SECTION COMMON ============== */
+.section { padding: 5rem 0; }
+@media (min-width: 640px) { .section { padding: 7rem 0; } }
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in oklch, var(--primary) 30%, transparent);
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.section h2 {
+  margin-top: 1rem;
+  font-size: clamp(1.875rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.section p.lead {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--muted-fg);
+  max-width: 42rem;
+}
+
+/* ============== PRODUCTS ============== */
+.products-grid {
+  margin-top: 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  background: color-mix(in oklch, var(--card) 60%, transparent);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+.product-card:hover {
+  border-color: color-mix(in oklch, var(--primary) 50%, transparent);
+  box-shadow: var(--shadow);
+  transform: translateY(-4px);
+}
+.product-image {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--muted);
+}
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .product-image img { transform: scale(1.05); }
+.product-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+.product-badge-soon {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--primary) 90%, transparent);
+  color: var(--primary-fg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.product-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+.product-body h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.product-body p { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.65; color: var(--muted-fg); flex: 1; }
+.product-cta {
+  margin-top: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0;
+  background: transparent;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.product-cta:hover { color: color-mix(in oklch, var(--primary) 80%, transparent); }
+.product-cta svg { width: 16px; height: 16px; transition: transform 0.2s ease; }
+.product-card:hover .product-cta svg { transform: translate(2px, -2px); }
+.product-accent {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(to right, transparent, transparent, transparent);
+  transition: background 0.5s ease;
+}
+.product-card:hover .product-accent {
+  background: linear-gradient(to right, transparent, var(--primary), transparent);
+}
+
+/* ============== WHY PWA ============== */
+.why-section { border-top: 1px solid var(--border); }
+.why-grid-wrap {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .why-grid-wrap { grid-template-columns: 0.9fr 1.1fr; }
+  .why-intro { position: sticky; top: 96px; }
+}
+.why-features {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 640px) { .why-features { grid-template-columns: repeat(2, 1fr); } }
+.why-feature {
+  border: 1px solid var(--border);
+  background: color-mix(in oklch, var(--card) 60%, transparent);
+  backdrop-filter: blur(8px);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.why-feature:hover {
+  border-color: color-mix(in oklch, var(--primary) 50%, transparent);
+  background: var(--card);
+}
+.why-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 0.75rem;
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+  color: var(--primary);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.why-feature:hover .why-icon { background: var(--primary); color: var(--primary-fg); }
+.why-icon svg { width: 20px; height: 20px; }
+.why-feature h3 { margin-top: 1rem; font-size: 1rem; font-weight: 700; }
+.why-feature p { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.65; color: var(--muted-fg); }
+
+/* ============== ACCESS CTA ============== */
+.access-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid color-mix(in oklch, var(--primary) 30%, transparent);
+  background: linear-gradient(135deg,
+    color-mix(in oklch, var(--primary) 10%, var(--card)) 0%,
+    var(--card) 60%);
+  padding: 2rem;
+}
+@media (min-width: 640px) { .access-card { padding: 3.5rem; } }
+.access-blob-1, .access-blob-2 {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+}
+.access-blob-1 {
+  top: -5rem;
+  right: -5rem;
+  width: 16rem;
+  height: 16rem;
+  background: color-mix(in oklch, var(--primary) 20%, transparent);
+}
+.access-blob-2 {
+  bottom: -6rem;
+  left: -4rem;
+  width: 14rem;
+  height: 14rem;
+  background: color-mix(in oklch, var(--primary) 10%, transparent);
+}
+.access-content { position: relative; max-width: 42rem; }
+.access-content .kicker { display: inline-flex; align-items: center; gap: 0.5rem; }
+.access-content .kicker svg { width: 14px; height: 14px; }
+
+/* ============== FOOTER ============== */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  background: color-mix(in oklch, var(--card) 40%, transparent);
+  backdrop-filter: blur(8px);
+}
+.footer-inner { padding: 2.5rem 0; }
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 640px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
+.footer-brand .brand { margin-bottom: 0.75rem; }
+.footer-tagline { font-size: 0.875rem; color: var(--muted-fg); max-width: 28rem; line-height: 1.65; }
+.footer-col-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-fg);
+}
+.footer-col ul { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-col a { font-size: 0.875rem; color: color-mix(in oklch, var(--fg) 80%, transparent); transition: color 0.2s ease; }
+.footer-col a:hover { color: var(--primary); }
+.footer-bottom {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--muted-fg);
+}
+@media (min-width: 640px) { .footer-bottom { flex-direction: row; } }
+.footer-pulse { display: inline-flex; align-items: center; gap: 0.375rem; }
+.footer-pulse .dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--primary);
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ============== UTILITIES ============== */
+[data-i18n] { /* hooks for JS translation */ }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============== HEADER ============== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="Qaf Studio home">
+      <img src="images/qaf-logo.svg" alt="Qaf Studio logo" />
+      <span>Qaf<span class="brand-accent"> Studio</span></span>
+    </a>
+    <nav class="nav-desktop" aria-label="Primary">
+      <a href="#products" class="nav-link" data-i18n="nav.products">Products</a>
+      <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+      <a href="#access" class="nav-link" data-i18n="nav.contact">Get Access</a>
+    </nav>
+    <div class="header-controls">
+      <div class="dropdown" id="localeDropdown">
+        <button class="locale-toggle" id="localeBtn" aria-label="Change language" aria-haspopup="true" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          <span id="localeLabel">EN</span>
+        </button>
+        <div class="dropdown-menu" role="menu">
+          <button class="dropdown-item" data-locale="en" role="menuitem"><span>🇬🇧</span> English</button>
+          <button class="dropdown-item" data-locale="id" role="menuitem"><span>🇮🇩</span> Indonesia</button>
+        </div>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Switch to light mode">
+        <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============== HERO ============== -->
+  <section class="hero" id="top">
+    <div class="hero-backdrop" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="hero.badge">Independent PWA Studio</span>
+      </div>
+      <h1>
+        <span data-i18n="hero.title.line1">Crafted web apps that</span>
+        <span class="highlight">
+          <span data-i18n="hero.title.highlight">install anywhere</span>
+          <svg viewBox="0 0 200 8" fill="none" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M1 5.5C40 2.5 160 2.5 199 5.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span data-i18n="hero.title.line2">and feel instantly native.</span>
+      </h1>
+      <p class="subtitle" data-i18n="hero.subtitle">Qaf Studio builds Progressive Web Apps that are fast, reliable, and installable on any device — no app store required. Each product is engineered to be small, focused, and genuinely useful in everyday life.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn btn-primary btn-lg">
+          <span data-i18n="hero.cta.primary">Explore Products</span>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://lynk.id/qafstudio" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="hero.cta.secondary">Request Access</span>
+        </a>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+          <div class="stat-value">3</div>
+          <div class="stat-label" data-i18n="stat.products.label">PWAs shipped</div>
+        </div>
+        <div class="stat">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <div class="stat-value">100%</div>
+          <div class="stat-label" data-i18n="stat.offline.label">Works offline</div>
+        </div>
+        <div class="stat">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+          <div class="stat-value">✓</div>
+          <div class="stat-label" data-i18n="stat.installable.label">Installable</div>
+        </div>
+        <div class="stat">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+          <div class="stat-value">∞</div>
+          <div class="stat-label" data-i18n="stat.devices.label">Any device</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PRODUCTS ============== -->
+  <section class="section" id="products" style="scroll-margin-top: 64px;">
+    <div class="container">
+      <div>
+        <span class="section-kicker" data-i18n="products.kicker">Our Products</span>
+        <h2 data-i18n="products.title">Small apps, deliberately built.</h2>
+        <p class="lead" data-i18n="products.subtitle">Three focused PWA experiences. Each one solves a single problem well, runs offline, and installs in one tap.</p>
+      </div>
+      <div class="products-grid">
+        <!-- Mathku -->
+        <article class="product-card">
+          <div class="product-image">
+            <img src="images/card-mathku.png" alt="Mathku — practice basic math operations" loading="lazy" />
+            <span class="product-badge" data-i18n="product.mathku.badge">Learning</span>
+          </div>
+          <div class="product-body">
+            <h3 data-i18n="product.mathku.title">Mathku</h3>
+            <p data-i18n="product.mathku.desc">A clean, distraction-free PWA for practicing basic math operations — addition, subtraction, multiplication, and division. Built to help learners build fluency one problem at a time.</p>
+            <a href="https://mathku.qafstudio.my.id" target="_blank" rel="noopener noreferrer" class="product-cta">
+              <span data-i18n="product.mathku.cta">Open Mathku</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+          <div class="product-accent"></div>
+        </article>
+        <!-- Resolusi -->
+        <article class="product-card">
+          <div class="product-image">
+            <img src="images/card-resolusi.png" alt="Resolusi — plan, steps, and hopes for the coming year" loading="lazy" />
+            <span class="product-badge" data-i18n="product.resolusi.badge">Planning</span>
+          </div>
+          <div class="product-body">
+            <h3 data-i18n="product.resolusi.title">Resolusi</h3>
+            <p data-i18n="product.resolusi.desc">A reflective PWA to map your plan, steps, and hopes for the coming year. Turn vague intentions into a clear, actionable checklist you can return to any time, on any device.</p>
+            <a href="https://resolusi.qafstudio.my.id" target="_blank" rel="noopener noreferrer" class="product-cta">
+              <span data-i18n="product.resolusi.cta">Open Resolusi</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+          <div class="product-accent"></div>
+        </article>
+        <!-- Coming Soon -->
+        <article class="product-card">
+          <div class="product-image">
+            <img src="images/card-coming-soon.png" alt="Coming Soon — another PWA in progress" loading="lazy" />
+            <span class="product-badge" data-i18n="product.coming.badge">In Progress</span>
+            <span class="product-badge-soon">Soon</span>
+          </div>
+          <div class="product-body">
+            <h3 data-i18n="product.coming.title">Coming Soon</h3>
+            <p data-i18n="product.coming.desc">Another PWA is on the way. Check back later — we are quietly crafting the next small tool you did not know you needed.</p>
+            <a href="#access" class="product-cta">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              <span data-i18n="product.coming.cta">Support Our Work</span>
+            </a>
+          </div>
+          <div class="product-accent"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== WHY PWA ============== -->
+  <section class="section why-section" id="about" style="scroll-margin-top: 64px;">
+    <div class="container">
+      <div class="why-grid-wrap">
+        <div class="why-intro">
+          <span class="section-kicker" data-i18n="why.kicker">Why PWA</span>
+          <h2 data-i18n="why.title">The web is the platform. No app store required.</h2>
+          <p class="lead" data-i18n="why.subtitle">Progressive Web Apps combine the reach of the web with the polish of native apps. That means one codebase, every device, instant updates.</p>
+        </div>
+        <div class="why-features">
+          <div class="why-feature">
+            <div class="why-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            </div>
+            <h3 data-i18n="why.f1.title">Installable</h3>
+            <p data-i18n="why.f1.desc">Add to home screen on Android, iOS, or desktop. Launches in its own window, no browser chrome.</p>
+          </div>
+          <div class="why-feature">
+            <div class="why-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" x2="23" y1="1" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" x2="12.01" y1="20" y2="20"/></svg>
+            </div>
+            <h3 data-i18n="why.f2.title">Works Offline</h3>
+            <p data-i18n="why.f2.desc">Service workers cache the shell and data, so the app keeps running even on a flaky connection or no connection at all.</p>
+          </div>
+          <div class="why-feature">
+            <div class="why-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+            </div>
+            <h3 data-i18n="why.f3.title">Always Up To Date</h3>
+            <p data-i18n="why.f3.desc">Updates ship through the web. The next time you open the app, you are already on the latest version — no installs, no friction.</p>
+          </div>
+          <div class="why-feature">
+            <div class="why-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3 data-i18n="why.f4.title">One Codebase</h3>
+            <p data-i18n="why.f4.desc">A single responsive codebase runs on phones, tablets, and desktops. Smaller team, faster iteration, consistent experience.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ACCESS CTA ============== -->
+  <section class="section" id="access" style="scroll-margin-top: 64px;">
+    <div class="container">
+      <div class="access-card">
+        <div class="access-blob-1" aria-hidden="true"></div>
+        <div class="access-blob-2" aria-hidden="true"></div>
+        <div class="access-content">
+          <span class="section-kicker kicker">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            <span data-i18n="access.kicker">Get Access</span>
+          </span>
+          <h2 data-i18n="access.title">Want to use our apps?</h2>
+          <p class="lead" data-i18n="access.subtitle">Some of our products are gated while in early access. To request an access code, reach out to Qaf Studio directly — we will get back to you as soon as possible.</p>
+          <div class="hero-cta" style="margin-top: 2rem; justify-content: flex-start; align-items: flex-start;">
+            <a href="https://lynk.id/qafstudio" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <span data-i18n="access.cta">Contact Qaf Studio on lynk.id</span>
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+            </a>
+          </div>
+          <p style="margin-top: 0.75rem; font-size: 0.75rem; color: var(--muted-fg);" data-i18n="access.note">You will be redirected to lynk.id/qafstudio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============== FOOTER ============== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <img src="images/qaf-logo.svg" alt="Qaf Studio logo" />
+          <span>Qaf<span class="brand-accent"> Studio</span></span>
+        </a>
+        <p class="footer-tagline" data-i18n="footer.tagline">Independent PWA studio. Built with care, one app at a time.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.products">Products</div>
+        <ul>
+          <li><a href="https://mathku.qafstudio.my.id" target="_blank" rel="noopener noreferrer">Mathku</a></li>
+          <li><a href="https://resolusi.qafstudio.my.id" target="_blank" rel="noopener noreferrer">Resolusi</a></li>
+          <li><a href="#products">Coming Soon</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title" data-i18n="footer.studio">Studio</div>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="https://lynk.id/qafstudio" target="_blank" rel="noopener noreferrer">lynk.id/qafstudio</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year"></span> Qaf Studio. <span data-i18n="footer.rights">All rights reserved.</span></div>
+      <div class="footer-pulse">
+        <span class="dot" aria-hidden="true"></span>
+        Built as Progressive Web Apps
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  // ============== I18N DICTIONARY ==============
+  var DICT = {
+    "nav.products": { en: "Products", id: "Produk" },
+    "nav.about": { en: "About", id: "Tentang" },
+    "nav.contact": { en: "Get Access", id: "Dapatkan Akses" },
+
+    "hero.badge": { en: "Independent PWA Studio", id: "Studio PWA Independen" },
+    "hero.title.line1": { en: "Crafted web apps that", id: "Aplikasi web yang dirancang" },
+    "hero.title.highlight": { en: "install anywhere", id: "dipasang di mana saja" },
+    "hero.title.line2": { en: "and feel instantly native.", id: "dan terasa instan native." },
+    "hero.subtitle": {
+      en: "Qaf Studio builds Progressive Web Apps that are fast, reliable, and installable on any device — no app store required. Each product is engineered to be small, focused, and genuinely useful in everyday life.",
+      id: "Qaf Studio membangun Progressive Web App yang cepat, andal, dan dapat dipasang di perangkat apa pun — tanpa perlu app store. Setiap produk dirancang ringkas, fokus, dan benar-benar berguna untuk kehidupan sehari-hari."
+    },
+    "hero.cta.primary": { en: "Explore Products", id: "Lihat Produk" },
+    "hero.cta.secondary": { en: "Request Access", id: "Minta Akses" },
+
+    "stat.products.label": { en: "PWAs shipped", id: "PWA dirilis" },
+    "stat.offline.label": { en: "Works offline", id: "Bekerja offline" },
+    "stat.installable.label": { en: "Installable", id: "Bisa dipasang" },
+    "stat.devices.label": { en: "Any device", id: "Semua perangkat" },
+
+    "products.kicker": { en: "Our Products", id: "Produk Kami" },
+    "products.title": { en: "Small apps, deliberately built.", id: "Aplikasi kecil, dibangun dengan sengaja." },
+    "products.subtitle": {
+      en: "Three focused PWA experiences. Each one solves a single problem well, runs offline, and installs in one tap.",
+      id: "Tiga pengalaman PWA yang fokus. Setiap aplikasi menyelesaikan satu masalah dengan baik, berjalan offline, dan dipasang dalam satu ketukan."
+    },
+
+    "product.mathku.badge": { en: "Learning", id: "Pembelajaran" },
+    "product.mathku.title": { en: "Mathku", id: "Mathku" },
+    "product.mathku.desc": {
+      en: "A clean, distraction-free PWA for practicing basic math operations — addition, subtraction, multiplication, and division. Built to help learners build fluency one problem at a time.",
+      id: "PWA yang bersih dan bebas gangguan untuk berlatih operasi matematika dasar — penjumlahan, pengurangan, perkalian, dan pembagian. Dirancang untuk membantu pembelajar membangun kelancaran satu soal pada satu waktu."
+    },
+    "product.mathku.cta": { en: "Open Mathku", id: "Buka Mathku" },
+
+    "product.resolusi.badge": { en: "Planning", id: "Perencanaan" },
+    "product.resolusi.title": { en: "Resolusi", id: "Resolusi" },
+    "product.resolusi.desc": {
+      en: "A reflective PWA to map your plan, steps, and hopes for the coming year. Turn vague intentions into a clear, actionable checklist you can return to any time, on any device.",
+      id: "PWA reflektif untuk memetakan rencana, langkah, dan harapanmu untuk tahun yang akan datang. Ubah niat yang samar menjadi daftar yang jelas dan terukur, yang bisa kamu buka kembali kapan saja, di perangkat apa pun."
+    },
+    "product.resolusi.cta": { en: "Open Resolusi", id: "Buka Resolusi" },
+
+    "product.coming.badge": { en: "In Progress", id: "Sedang Dikerjakan" },
+    "product.coming.title": { en: "Coming Soon", id: "Segera Hadir" },
+    "product.coming.desc": {
+      en: "Another PWA is on the way. Check back later — we are quietly crafting the next small tool you did not know you needed.",
+      id: "PWA lain sedang dalam pengerjaan. Cek kembali nanti — kami diam-diam merancang alat kecil berikutnya yang belum kamu sadari kamu butuhkan."
+    },
+    "product.coming.cta": { en: "Support Our Work", id: "Dukung Karya Kami" },
+
+    "why.kicker": { en: "Why PWA", id: "Mengapa PWA" },
+    "why.title": { en: "The web is the platform. No app store required.", id: "Web adalah platformnya. Tanpa app store." },
+    "why.subtitle": {
+      en: "Progressive Web Apps combine the reach of the web with the polish of native apps. That means one codebase, every device, instant updates.",
+      id: "Progressive Web App menggabungkan jangkauan web dengan keluwesan aplikasi native. Satu basis kode, semua perangkat, pembaruan instan."
+    },
+    "why.f1.title": { en: "Installable", id: "Dapat Dipasang" },
+    "why.f1.desc": {
+      en: "Add to home screen on Android, iOS, or desktop. Launches in its own window, no browser chrome.",
+      id: "Tambahkan ke layar utama di Android, iOS, atau desktop. Terbuka di jendela sendiri, tanpa chrome browser."
+    },
+    "why.f2.title": { en: "Works Offline", id: "Bekerja Offline" },
+    "why.f2.desc": {
+      en: "Service workers cache the shell and data, so the app keeps running even on a flaky connection or no connection at all.",
+      id: "Service worker menyimpan shell dan data, sehingga aplikasi tetap berjalan walau koneksi tidak stabil atau bahkan tanpa koneksi."
+    },
+    "why.f3.title": { en: "Always Up To Date", id: "Selalu Terbarui" },
+    "why.f3.desc": {
+      en: "Updates ship through the web. The next time you open the app, you are already on the latest version — no installs, no friction.",
+      id: "Pembaruan dikirim melalui web. Saat kamu membuka aplikasi, kamu sudah ada di versi terbaru — tanpa instalasi, tanpa gesekan."
+    },
+    "why.f4.title": { en: "One Codebase", id: "Satu Basis Kode" },
+    "why.f4.desc": {
+      en: "A single responsive codebase runs on phones, tablets, and desktops. Smaller team, faster iteration, consistent experience.",
+      id: "Satu basis kode responsif berjalan di ponsel, tablet, dan desktop. Tim lebih kecil, iterasi lebih cepat, pengalaman konsisten."
+    },
+
+    "access.kicker": { en: "Get Access", id: "Dapatkan Akses" },
+    "access.title": { en: "Want to use our apps?", id: "Ingin menggunakan aplikasi kami?" },
+    "access.subtitle": {
+      en: "Some of our products are gated while in early access. To request an access code, reach out to Qaf Studio directly — we will get back to you as soon as possible.",
+      id: "Sebagian produk kami masih dalam akses terbatas di tahap awal. Untuk meminta kode akses, hubungi Qaf Studio langsung — kami akan segera kembali kepadamu."
+    },
+    "access.cta": { en: "Contact Qaf Studio on lynk.id", id: "Hubungi Qaf Studio di lynk.id" },
+    "access.note": { en: "You will be redirected to lynk.id/qafstudio.", id: "Kamu akan diarahkan ke lynk.id/qafstudio." },
+
+    "footer.tagline": {
+      en: "Independent PWA studio. Built with care, one app at a time.",
+      id: "Studio PWA independen. Dibuat dengan ketelitian, satu aplikasi pada satu waktu."
+    },
+    "footer.products": { en: "Products", id: "Produk" },
+    "footer.studio": { en: "Studio", id: "Studio" },
+    "footer.rights": { en: "All rights reserved.", id: "Hak cipta dilindungi." }
+  };
+
+  function t(key, locale) {
+    var entry = DICT[key];
+    if (!entry) return key;
+    return entry[locale] || entry.en || key;
+  }
+
+  function applyLocale(locale) {
+    document.documentElement.setAttribute("data-locale", locale);
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      nodes[i].textContent = t(key, locale);
+    }
+    var label = document.getElementById("localeLabel");
+    if (label) label.textContent = locale === "id" ? "ID" : "EN";
+    // Update dropdown active states
+    var items = document.querySelectorAll(".dropdown-item[data-locale]");
+    for (var j = 0; j < items.length; j++) {
+      if (items[j].getAttribute("data-locale") === locale) {
+        items[j].classList.add("active");
+      } else {
+        items[j].classList.remove("active");
+      }
+    }
+    try { localStorage.setItem("qaf-locale", locale); } catch (e) {}
+  }
+
+  // ============== THEME ==============
+  var SUN_SVG = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
+  var MOON_SVG = '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    var btn = document.getElementById("themeBtn");
+    var icon = document.getElementById("themeIcon");
+    if (theme === "dark") {
+      icon.innerHTML = SUN_SVG;
+      btn.setAttribute("aria-label", "Switch to light mode");
+    } else {
+      icon.innerHTML = MOON_SVG;
+      btn.setAttribute("aria-label", "Switch to dark mode");
+    }
+    try { localStorage.setItem("qaf-theme", theme); } catch (e) {}
+  }
+
+  // ============== INIT ==============
+  function init() {
+    // Year
+    var yearEl = document.getElementById("year");
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // Theme: read saved, else default dark
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem("qaf-theme"); } catch (e) {}
+    var initialTheme = savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : "dark";
+    applyTheme(initialTheme);
+
+    // Locale: read saved, else detect from navigator
+    var savedLocale = null;
+    try { savedLocale = localStorage.getItem("qaf-locale"); } catch (e) {}
+    var initialLocale = "en";
+    if (savedLocale === "en" || savedLocale === "id") {
+      initialLocale = savedLocale;
+    } else if (navigator.language && navigator.language.toLowerCase().indexOf("id") === 0) {
+      initialLocale = "id";
+    }
+    applyLocale(initialLocale);
+
+    // Theme toggle
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      var current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Locale dropdown
+    var dropdown = document.getElementById("localeDropdown");
+    var localeBtn = document.getElementById("localeBtn");
+    localeBtn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var isOpen = dropdown.classList.toggle("open");
+      localeBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+    var items = document.querySelectorAll(".dropdown-item[data-locale]");
+    for (var i = 0; i < items.length; i++) {
+      items[i].addEventListener("click", function () {
+        var loc = this.getAttribute("data-locale");
+        applyLocale(loc);
+        dropdown.classList.remove("open");
+        localeBtn.setAttribute("aria-expanded", "false");
+      });
+    }
+    document.addEventListener("click", function () {
+      dropdown.classList.remove("open");
+      localeBtn.setAttribute("aria-expanded", "false");
+    });
+
+    // Sticky header shadow on scroll
+    var header = document.getElementById("siteHeader");
+    function onScroll() {
+      if (window.scrollY > 12) header.classList.add("scrolled");
+      else header.classList.remove("scrolled");
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
